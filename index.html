@@ -339,6 +339,10 @@ h1, h2 { font-family: var(--f-head); font-weight: 800; margin: 0; text-wrap: bal
 .dress-buy { position: sticky; bottom: 0; display: flex; gap: 10px; padding: 10px 0 calc(6px + env(safe-area-inset-bottom, 0px)); background: linear-gradient(transparent, var(--bg) 30%); }
 .dress-buy .btn { flex: 1; padding: 0 10px; white-space: nowrap; font-size: 16px; }
 .dress-buy #buyBtn { flex: 1.6; }
+.praccoins { margin-left: 8px; flex: none; }
+.praccoins.bump { animation: coinbump .5s ease-out; }
+@keyframes coinbump { 0% { transform: scale(1); } 40% { transform: scale(1.25); } 100% { transform: scale(1); } }
+@media (max-width: 480px) { .praccoins { margin-left: 4px; padding: 4px 8px; } .praccoins svg { width: 20px; height: 20px; } }
 .coinpop {
   position: fixed; left: 50%; top: 30%; z-index: 40; transform: translateX(-50%); pointer-events: none;
   display: flex; align-items: center; gap: 4px; padding: 8px 16px 8px 10px; border-radius: 999px;
@@ -598,6 +602,7 @@ h1, h2 { font-family: var(--f-head); font-weight: 800; margin: 0; text-wrap: bal
   <section id="practice" class="view" hidden aria-label="なぞりがき">
     <div class="top">
       <button class="btn icon" id="backBtn" aria-label="もどる"><svg><use href="#ic-back"/></svg></button>
+      <span class="starcount coins praccoins" aria-label="コイン"><svg viewBox="0 0 48 48"><use href="#ic-coin"/></svg><span id="pracCoins">0</span></span>
       <span class="spacer"></span>
       <button class="btn icon" id="prevBtn" aria-label="まえの もじ"><svg><use href="#ic-back"/></svg></button>
       <div class="curname" id="curName">あ<small>a</small></div>
@@ -911,6 +916,7 @@ function renderHome() {
   const maru = ORDER.filter(hasMaru).length, star = ORDER.filter(hasStar).length;
   $('homeStamps').textContent = stampTotal();
   $('homeCoins').textContent = dress.coins;
+  $('pracCoins').textContent = dress.coins;
   $('todayChar').textContent = ch;
   $('todayChar').style.setProperty('--rc', r.color);
   $('todayBtn').onclick = () => { location.hash = ROMA[ch]; };
@@ -1714,6 +1720,9 @@ function earn(n) {
   el.innerHTML = '<svg viewBox="0 0 48 48"><use href="#ic-coin"/></svg>+' + n;
   document.body.appendChild(el);
   setTimeout(() => el.remove(), 1600);
+  const pc = $('pracCoins');
+  pc.textContent = dress.coins;
+  pc.parentNode.classList.remove('bump'); void pc.parentNode.offsetWidth; pc.parentNode.classList.add('bump');
 }
 
 /* ---------- きせかえ がめん ---------- */
