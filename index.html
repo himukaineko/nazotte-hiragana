@@ -1297,7 +1297,7 @@ async function complete() {
   /* ぎょうを はじめて ぜんぶ かけたとき、または ぎょうの さいごの もじを かいて ぜんぶ そろっているときに おいわい */
   const party = allNow && !allBefore ? 'all' : rowNow && (!rowBefore || lastOfRow) ? 'row' : '';
   try { navigator.vibrate && navigator.vibrate([20, 60, 30]); } catch (e) {}
-  earn(chal ? 2 : 1);
+  earn(chal ? 3 : 2);
   let text = chal ? 'すごい! みないで かけたね' : 'よく できました!';
   if (firstStamp) text += chal ? '<br>ほしの スタンプ ゲット!' : '<br>はなまる スタンプ ゲット!';
   setMsg(text, 'good');
@@ -1332,8 +1332,8 @@ async function completeWordChar() {
   try { navigator.vibrate && navigator.vibrate([20, 60, 30]); } catch (e) {}
   W.i++;
   renderStrip();
-  /* ことばは 1ご かきおえたら:なぞる 2まい、みないで 3まい(ながさに かかわらず) */
-  if (W.i >= W.w.chars.length) earn(chal ? 3 : 2);
+  /* ことばは かきおえたら 1もじ につき:なぞる 2まい、みないで 3まい(おまけ なし) */
+  if (W.i >= W.w.chars.length) earn((chal ? 3 : 2) * W.w.chars.length);
   bounce($('pPiyo'), 'hop');
   sfx('done');
   if (W.i < W.w.chars.length) {
