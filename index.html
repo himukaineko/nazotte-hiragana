@@ -311,6 +311,42 @@ h1, h2 { font-family: var(--f-head); font-weight: 800; margin: 0; text-wrap: bal
 .wcard:active { transform: translateY(4px); }
 .wcard .pic { font-size: 44px; line-height: 1.1; }
 .wcard .wk { font-family: var(--f-kana); font-weight: 600; font-size: 26px; letter-spacing: .12em; }
+/* ---------- きせかえ ---------- */
+.menu.four { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.menu.four .btn { padding: 0 4px; font-size: 14px; white-space: nowrap; }
+.coins { color: #7a5600; }
+.coins svg, .coinpop svg, .tag.price svg, #buyBtn svg { width: 24px; height: 24px; }
+.dress-head { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+@media (min-width: 700px) { .dress-head { grid-template-columns: 300px minmax(0, 1fr); align-items: start; } }
+.dress-stage { border-radius: 28px; overflow: hidden; box-shadow: 0 0 0 5px var(--card), 0 10px 0 5px var(--shadow); margin: 5px; aspect-ratio: 200 / 260; max-height: 46dvh; justify-self: center; }
+.dress-stage svg { display: block; width: 100%; height: 100%; }
+.dress-side { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.dtabs { display: flex; flex-wrap: wrap; gap: 8px; padding: 2px 2px 4px; }
+.dtabs button { flex: none; display: flex; align-items: center; gap: 4px; min-height: 44px; padding: 0 14px; border-radius: 999px; background: var(--card); font-weight: 700; font-size: 15px; box-shadow: 0 3px 0 var(--shadow); }
+.dtabs button[aria-selected="true"] { background: var(--sun); color: #3a2a00; box-shadow: 0 3px 0 var(--sun-deep); }
+.dgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 10px; }
+.ditem { position: relative; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px 6px 8px; border-radius: 18px; background: var(--card); box-shadow: 0 4px 0 var(--shadow); }
+.ditem:active { transform: translateY(3px); }
+.ditem.on { box-shadow: 0 0 0 3px var(--sun-deep), 0 4px 0 var(--shadow); }
+.ditem.trying { box-shadow: 0 0 0 3px var(--target), 0 4px 0 var(--shadow); }
+.ditem .thumb { width: 100%; aspect-ratio: 1; border-radius: 12px; overflow: hidden; display: block; }
+.ditem .thumb svg { width: 100%; height: 100%; display: block; }
+.ditem .dname { font-weight: 700; font-size: 13px; line-height: 1.2; text-align: center; }
+.tag { display: inline-flex; align-items: center; gap: 2px; font-size: 12px; font-weight: 800; padding: 2px 8px; border-radius: 999px; background: var(--ghost); color: var(--muted); }
+.tag.on { background: var(--sun); color: #3a2a00; }
+.tag.price { background: #fff4cc; color: #7a5600; font-size: 14px; }
+.tag.price svg { width: 16px; height: 16px; }
+.dress-buy { position: sticky; bottom: 0; display: flex; gap: 10px; padding: 10px 0 calc(6px + env(safe-area-inset-bottom, 0px)); background: linear-gradient(transparent, var(--bg) 30%); }
+.dress-buy .btn { flex: 1; padding: 0 10px; white-space: nowrap; font-size: 16px; }
+.dress-buy #buyBtn { flex: 1.6; }
+.coinpop {
+  position: fixed; left: 50%; top: 30%; z-index: 40; transform: translateX(-50%); pointer-events: none;
+  display: flex; align-items: center; gap: 4px; padding: 8px 16px 8px 10px; border-radius: 999px;
+  background: #fff4cc; color: #7a5600; font-family: var(--f-head); font-weight: 800; font-size: 24px;
+  box-shadow: 0 4px 0 rgba(224, 164, 0, .5); animation: coinpop 1.5s ease-out forwards;
+}
+.coinpop svg { width: 30px; height: 30px; }
+@keyframes coinpop { 0% { opacity: 0; transform: translate(-50%, 20px) scale(.6); } 15% { opacity: 1; transform: translate(-50%, 0) scale(1.1); } 30% { transform: translate(-50%, 0) scale(1); } 75% { opacity: 1; } 100% { opacity: 0; transform: translate(-50%, -40px); } }
 .script-sw { display: flex; justify-content: center; }
 .script-sw .seg button { min-height: 48px; padding: 0 20px; font-size: 17px; font-family: var(--f-head); }
 .wcard .wk.s { font-size: 20px; letter-spacing: .04em; }
@@ -404,6 +440,7 @@ h1, h2 { font-family: var(--f-head); font-weight: 800; margin: 0; text-wrap: bal
     <circle cx="19" cy="23" r="1.8" fill="#6b4a00"/><circle cx="29" cy="23" r="1.8" fill="#6b4a00"/>
     <path d="M20.5 28c2 2 5 2 7 0" fill="none" stroke="#6b4a00" stroke-width="1.8" stroke-linecap="round"/>
   </symbol>
+  <symbol id="ic-coin" viewBox="0 0 48 48"><circle cx="24" cy="24" r="20" fill="#ffc93c" stroke="#e0a400" stroke-width="3"/><circle cx="24" cy="24" r="13" fill="none" stroke="#e0a400" stroke-width="2" opacity=".6"/><path d="M24 15l2.6 5.6 6.1.6-4.6 4.1 1.3 6-5.4-3.1-5.4 3.1 1.3-6-4.6-4.1 6.1-.6z" fill="#fff6c9"/></symbol>
   <symbol id="ic-back" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M15 5l-7 7 7 7"/></symbol>
   <symbol id="ic-next" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></symbol>
   <symbol id="ic-grid" viewBox="0 0 24 24"><g fill="currentColor"><rect x="3" y="3" width="8" height="8" rx="2.5"/><rect x="13" y="3" width="8" height="8" rx="2.5" opacity=".6"/><rect x="3" y="13" width="8" height="8" rx="2.5" opacity=".6"/><rect x="13" y="13" width="8" height="8" rx="2.5"/></g></symbol>
@@ -417,6 +454,7 @@ h1, h2 { font-family: var(--f-head); font-weight: 800; margin: 0; text-wrap: bal
       <div class="top">
         <button class="mute" id="muteBtn" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path id="muteWave" d="M16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12"/><path id="muteX" d="M16 9l6 6M22 9l-6 6" style="display:none"/></svg><span id="muteLabel">おと あり</span></button>
         <span class="spacer"></span>
+        <button class="starcount coins" data-go="dress" aria-label="コイン"><svg viewBox="0 0 48 48"><use href="#ic-coin"/></svg><span id="homeCoins">0</span></button>
         <button class="starcount" data-go="card" aria-label="がんばりカードを みる"><svg viewBox="0 0 48 48"><use href="#st-star"/></svg><span id="homeStamps">0</span></button>
       </div>
       <div class="hero">
@@ -436,10 +474,11 @@ h1, h2 { font-family: var(--f-head); font-weight: 800; margin: 0; text-wrap: bal
         </div>
         <button class="btn sun big" id="todayBtn"><svg><use href="#ic-pencil"/></svg>かいてみる</button>
       </div>
-      <div class="menu">
+      <div class="menu four">
         <button class="btn" data-go="rows"><svg style="color:var(--r5)"><use href="#ic-grid"/></svg>もじ</button>
         <button class="btn" data-go="words"><span class="emo" aria-hidden="true">🐱</span>ことば</button>
         <button class="btn" data-go="card"><svg viewBox="0 0 48 48"><use href="#st-star"/></svg>がんばり</button>
+        <button class="btn" data-go="dress"><span class="emo" aria-hidden="true">👗</span>きせかえ</button>
       </div>
       <p class="credit">書き順データ: <a href="https://kanjivg.tagaini.net/" target="_blank" rel="noopener">KanjiVG</a>(© Ulrich Apel, CC BY-SA 3.0)</p>
     </div>
@@ -489,6 +528,32 @@ h1, h2 { font-family: var(--f-head); font-weight: 800; margin: 0; text-wrap: bal
       <h3 class="sec">ながい ことば</h3>
       <div class="wgrid" id="wgrid2"></div>
       <div class="adult"><button class="adult-btn" id="cwOpen">ことばを ふやす(保護者の方へ)</button></div>
+    </div>
+  </section>
+
+  <!-- きせかえ -->
+  <section id="dress" class="view scroll" hidden aria-label="きせかえ">
+    <div class="inner">
+      <div class="top">
+        <button class="btn icon" data-go="home" aria-label="もどる"><svg><use href="#ic-back"/></svg></button>
+        <h2>きせかえ</h2>
+        <span class="starcount coins"><svg viewBox="0 0 48 48"><use href="#ic-coin"/></svg><span id="dressCoins">0</span></span>
+      </div>
+      <div class="dress-head">
+        <div class="dress-stage" id="dressStage"></div>
+        <div class="dress-side">
+          <div class="row-intro">
+            <svg class="piyo bob" id="dressPiyo" viewBox="0 0 120 120" aria-hidden="true"><use href="#piyo"/></svg>
+            <div class="bubble" id="dressTalk"></div>
+          </div>
+          <div class="dtabs" id="dressTabs" role="tablist"></div>
+          <div class="dgrid" id="dressGrid"></div>
+        </div>
+      </div>
+      <div class="dress-buy" id="dressBuy" hidden>
+        <button class="btn" id="buyCancel">やめる</button>
+        <button class="btn sun" id="buyBtn">かう</button>
+      </div>
     </div>
   </section>
 
@@ -597,7 +662,7 @@ h1, h2 { font-family: var(--f-head); font-weight: 800; margin: 0; text-wrap: bal
 <div class="party" id="resetDlg" hidden role="dialog" aria-modal="true" aria-labelledby="resetTitle">
   <div class="party-card reset-card">
     <h2 id="resetTitle">記録のリセット</h2>
-    <p>はなまる・ほし・ことばのスタンプをすべて消して、最初からやり直します。消した記録は元に戻せません。</p>
+    <p>はなまる・ほし・ことばのスタンプと、コイン・きせかえで買ったものをすべて消して、最初からやり直します。消した記録は元に戻せません。</p>
     <p>お子さまが誤って押さないよう、下のボタンを<b>3秒間押し続ける</b>と消える仕組みです。</p>
     <button class="hold" id="holdBtn"><span class="fill"></span><span class="lbl" id="holdLbl">3秒間 長押しで消す</span></button>
     <button class="btn" id="resetCancel">やめる</button>
@@ -845,6 +910,7 @@ function renderHome() {
   const ch = todayChar(), r = rowOf(ch);
   const maru = ORDER.filter(hasMaru).length, star = ORDER.filter(hasStar).length;
   $('homeStamps').textContent = stampTotal();
+  $('homeCoins').textContent = dress.coins;
   $('todayChar').textContent = ch;
   $('todayChar').style.setProperty('--rc', r.color);
   $('todayBtn').onclick = () => { location.hash = ROMA[ch]; };
@@ -1225,6 +1291,7 @@ async function complete() {
   /* ぎょうを はじめて ぜんぶ かけたとき、または ぎょうの さいごの もじを かいて ぜんぶ そろっているときに おいわい */
   const party = allNow && !allBefore ? 'all' : rowNow && (!rowBefore || lastOfRow) ? 'row' : '';
   try { navigator.vibrate && navigator.vibrate([20, 60, 30]); } catch (e) {}
+  earn(chal ? 2 : 1);
   let text = chal ? 'すごい! みないで かけたね' : 'よく できました!';
   if (firstStamp) text += chal ? '<br>ほしの スタンプ ゲット!' : '<br>はなまる スタンプ ゲット!';
   setMsg(text, 'good');
@@ -1259,6 +1326,7 @@ async function completeWordChar() {
   try { navigator.vibrate && navigator.vibrate([20, 60, 30]); } catch (e) {}
   W.i++;
   renderStrip();
+  if (W.i >= W.w.chars.length) earn((chal ? 2 : 1) * W.w.chars.length + 2);
   bounce($('pPiyo'), 'hop');
   sfx('done');
   if (W.i < W.w.chars.length) {
@@ -1396,7 +1464,7 @@ function cancelHold() {
 }
 function doReset() {
   holdTimer = null;
-  prog = {}; wprog = {};
+  prog = {}; wprog = {}; dress = DRESS_DEFAULT(); saveDress();
   saveProg(); saveWprog();
   closeReset();
   renderCard(); renderCardWords();
@@ -1477,8 +1545,169 @@ $('modeTrace').onclick = () => setMode('trace');
 $('modeChal').onclick = () => setMode('challenge');
 try { if (localStorage.getItem(KEY + '-mode') === 'challenge') { S.mode = 'challenge'; $('modeTrace').setAttribute('aria-pressed', 'false'); $('modeChal').setAttribute('aria-pressed', 'true'); } } catch (e) {}
 
+/* ---------- きせかえ:コインで おようふくを かって、おんなのこに きせる ----------
+   絵はすべて SVG(viewBox 0 0 200 260)。レイヤーの じゅん:
+   はいけい → うしろがみ → あし → くつ → うで → くび → ふく → て → かお → まえがみ → ぼうし → かざり → もちもの */
+const SKIN = '#ffe3cf', SKIN_D = '#f3c4a6', HAIR = '#5a3b2e';
+const DRESS = {
+  bg: [
+    { id: 'sky', name: 'そら', price: 0, svg: '<rect width="200" height="260" fill="#dff1ff"/><ellipse cx="40" cy="40" rx="26" ry="11" fill="#fff"/><ellipse cx="58" cy="34" rx="16" ry="10" fill="#fff"/><ellipse cx="160" cy="62" rx="22" ry="9" fill="#fff"/><ellipse cx="100" cy="262" rx="130" ry="30" fill="#c6ecb0"/>' },
+    { id: 'flower', name: 'おはなばたけ', price: 15, svg: '<rect width="200" height="260" fill="#eef9ff"/><rect y="196" width="200" height="64" fill="#9fe07e"/>' + [[18, 214, '#ff8fb1'], [44, 240, '#ffd84d'], [160, 222, '#ff8fb1'], [184, 246, '#fff'], [30, 252, '#fff'], [150, 250, '#c9a7ff'], [176, 206, '#ffd84d']].map(([x, y, c]) => '<g transform="translate(' + x + ' ' + y + ')"><circle r="4" cx="-4" fill="' + c + '"/><circle r="4" cx="4" fill="' + c + '"/><circle r="4" cy="-4" fill="' + c + '"/><circle r="4" cy="4" fill="' + c + '"/><circle r="3" fill="#ffb02e"/></g>').join('') + '<ellipse cx="160" cy="44" rx="20" ry="8" fill="#fff"/>' },
+    { id: 'sea', name: 'うみ', price: 20, svg: '<rect width="200" height="260" fill="#cdeeff"/><circle cx="164" cy="38" r="16" fill="#ffd84d"/><rect y="168" width="200" height="60" fill="#5bbbe8"/><path d="M0 178 Q12 172 24 178 T48 178 T72 178 T96 178 T120 178 T144 178 T168 178 T192 178 T216 178" stroke="#fff" stroke-width="3" fill="none" opacity=".7"/><rect y="222" width="200" height="38" fill="#f6dfa4"/>' },
+    { id: 'night', name: 'よぞら', price: 20, svg: '<rect width="200" height="260" fill="#2b3468"/><circle cx="156" cy="40" r="18" fill="#ffeaa6"/><circle cx="164" cy="34" r="15" fill="#2b3468"/>' + [[24, 30], [60, 18], [36, 70], [182, 92], [20, 130], [176, 150], [120, 16]].map(([x, y]) => '<path transform="translate(' + x + ' ' + y + ')" d="M0-5L1.5-1.5 5 0 1.5 1.5 0 5-1.5 1.5-5 0-1.5-1.5Z" fill="#fff6c2"/>').join('') + '<ellipse cx="100" cy="264" rx="130" ry="32" fill="#3d4a86"/>' },
+    { id: 'castle', name: 'おしろ', price: 40, svg: '<rect width="200" height="260" fill="#ffe6f1"/><g fill="#f7bcd5"><rect x="22" y="90" width="26" height="140"/><rect x="152" y="90" width="26" height="140"/><rect x="40" y="130" width="120" height="100"/><path d="M18 92 L35 56 L52 92Z M148 92 L165 56 L182 92Z"/></g><g fill="#e98fb6"><path d="M18 92 L35 56 L52 92Z M148 92 L165 56 L182 92Z"/><rect x="88" y="190" width="24" height="40" rx="12"/></g><ellipse cx="100" cy="262" rx="130" ry="30" fill="#c6ecb0"/>' }
+  ],
+  hair: [
+    { id: 'bob', name: 'ボブ', price: 0, back: '<path d="M54 92 C54 52 76 40 100 40 C124 40 146 52 146 92 L148 128 C142 136 132 134 128 126 L128 104 L72 104 L72 126 C68 134 58 136 52 128 Z"/>' },
+    { id: 'twin', name: 'ツインテール', price: 10, back: '<path d="M56 92 C56 52 76 40 100 40 C124 40 144 52 144 92 L144 112 L56 112 Z"/><ellipse cx="44" cy="118" rx="15" ry="32" transform="rotate(14 44 118)"/><ellipse cx="156" cy="118" rx="15" ry="32" transform="rotate(-14 156 118)"/>', front: '<circle cx="55" cy="88" r="6" fill="#ff6f91"/><circle cx="145" cy="88" r="6" fill="#ff6f91"/>' },
+    { id: 'pony', name: 'ポニーテール', price: 10, back: '<path d="M56 92 C56 52 76 40 100 40 C124 40 144 52 144 92 L144 112 L56 112 Z"/><ellipse cx="156" cy="72" rx="15" ry="34" transform="rotate(32 156 72)"/>', front: '<circle cx="142" cy="56" r="6" fill="#ff6f91"/>' },
+    { id: 'long', name: 'ロング', price: 15, back: '<path d="M52 92 C52 52 76 40 100 40 C124 40 148 52 148 92 L154 190 C142 200 128 196 124 186 L120 110 L80 110 L76 186 C72 196 58 200 46 190 Z"/>' },
+    { id: 'buns', name: 'おだんご', price: 15, back: '<circle cx="62" cy="52" r="17"/><circle cx="138" cy="52" r="17"/><path d="M56 92 C56 52 76 40 100 40 C124 40 144 52 144 92 L144 116 L56 116 Z"/>' }
+  ],
+  clothes: [
+    { id: 'tshirt', name: 'いつもの ふく', price: 0, svg: '<ellipse cx="72" cy="155" rx="11" ry="10" fill="#7cc8ff"/><ellipse cx="128" cy="155" rx="11" ry="10" fill="#7cc8ff"/><path d="M74 148 C84 140 116 140 126 148 L128 192 L72 192 Z" fill="#7cc8ff"/><path d="M72 184 L128 184 L138 214 C112 222 88 222 62 214 Z" fill="#ff8fb1"/><rect x="72" y="182" width="56" height="7" rx="3" fill="#ff6f9a"/>' },
+    { id: 'onepiece', name: 'ワンピース', price: 15, svg: '<ellipse cx="72" cy="155" rx="11" ry="10" fill="#ffa3c4"/><ellipse cx="128" cy="155" rx="11" ry="10" fill="#ffa3c4"/><path d="M74 148 C84 140 116 140 126 148 L130 184 L142 218 C114 228 86 228 58 218 L70 184 Z" fill="#ffa3c4"/><path d="M86 143 L100 154 L114 143 C106 147 94 147 86 143Z" fill="#fff"/><g fill="#fff" opacity=".85"><circle cx="86" cy="170" r="2.6"/><circle cx="110" cy="176" r="2.6"/><circle cx="96" cy="194" r="2.6"/><circle cx="120" cy="204" r="2.6"/><circle cx="76" cy="206" r="2.6"/><circle cx="104" cy="214" r="2.6"/></g>' },
+    { id: 'sailor', name: 'セーラーふく', price: 20, svg: '<ellipse cx="72" cy="155" rx="11" ry="10" fill="#fff"/><ellipse cx="128" cy="155" rx="11" ry="10" fill="#fff"/><path d="M74 148 C84 140 116 140 126 148 L128 190 L72 190 Z" fill="#fff" stroke="#dbe3ef" stroke-width="1.5"/><path d="M82 143 L100 168 L118 143 L126 150 L100 174 L74 150 Z" fill="#2c4a8a"/><path d="M93 166 L107 166 L100 180Z" fill="#ff5a5f"/><path d="M72 186 L128 186 L136 214 C110 220 90 220 64 214 Z" fill="#2c4a8a"/><path d="M86 188 L82 216 M100 188 L100 218 M114 188 L118 216" stroke="#fff" stroke-width="1.5" opacity=".3"/>' },
+    { id: 'overall', name: 'オーバーオール', price: 20, svg: '<ellipse cx="72" cy="155" rx="11" ry="10" fill="#ffd84d"/><ellipse cx="128" cy="155" rx="11" ry="10" fill="#ffd84d"/><path d="M74 148 C84 140 116 140 126 148 L128 190 L72 190 Z" fill="#ffd84d"/><path d="M86 160 L82 146 M114 160 L118 146" stroke="#4f7fd6" stroke-width="5" stroke-linecap="round"/><path d="M84 158 L116 158 L118 190 L82 190 Z" fill="#4f7fd6"/><circle cx="88" cy="164" r="2.5" fill="#ffd84d"/><circle cx="112" cy="164" r="2.5" fill="#ffd84d"/><rect x="92" y="170" width="16" height="12" rx="3" fill="#3f6cc0"/><path d="M72 186 L128 186 L130 208 L104 208 L100 198 L96 208 L70 208 Z" fill="#4f7fd6"/>' },
+    { id: 'raincoat', name: 'レインコート', price: 20, svg: '<path d="M76 150 L64 192 M124 150 L136 192" stroke="#ffd23f" stroke-width="17" stroke-linecap="round"/><path d="M74 148 C84 140 116 140 126 148 L138 218 L62 218 Z" fill="#ffd23f"/><path d="M100 146 L100 218" stroke="#e0a400" stroke-width="2"/><g fill="#e0a400"><circle cx="106" cy="162" r="3"/><circle cx="106" cy="182" r="3"/><circle cx="106" cy="202" r="3"/></g>' },
+    { id: 'yukata', name: 'ゆかた', price: 30, svg: '<path d="M74 148 L56 152 L54 192 L78 190 Z M126 148 L144 152 L146 192 L122 190 Z" fill="#fff" stroke="#dbe3ef" stroke-width="1.5"/><path d="M74 148 C84 140 116 140 126 148 L132 234 C112 238 88 238 68 234 Z" fill="#fff" stroke="#dbe3ef" stroke-width="1.5"/><path d="M88 142 L108 178 M112 142 L94 170" stroke="#2c4a8a" stroke-width="4" stroke-linecap="round"/><g fill="#8ccfff">' + [[64, 170], [138, 166], [84, 210], [116, 222], [62, 186], [120, 200], [96, 228]].map(([x, y]) => '<circle cx="' + x + '" cy="' + y + '" r="5"/>').join('') + '</g><rect x="71" y="176" width="58" height="15" rx="3" fill="#ff6f91"/><path d="M124 178 L142 170 L140 196 Z" fill="#ff8fb1"/>' },
+    { id: 'princess', name: 'ドレス', price: 40, svg: '<circle cx="73" cy="153" r="13" fill="#eadbff"/><circle cx="127" cy="153" r="13" fill="#eadbff"/><path d="M78 148 C86 142 114 142 122 148 L118 186 L82 186 Z" fill="#c9a7ff"/><path d="M82 182 L118 182 C140 196 150 216 154 236 C120 244 80 244 46 236 C50 216 60 196 82 182 Z" fill="#dcc4ff"/><path d="M48 232 Q56 240 64 234 T80 236 T96 238 T112 238 T128 236 T144 234 T154 234" stroke="#fff" stroke-width="3" fill="none"/><g fill="#fff"><path d="M70 214l2-5 2 5 5 2-5 2-2 5-2-5-5-2z"/><path d="M122 204l2-5 2 5 5 2-5 2-2 5-2-5-5-2z"/><path d="M100 222l1.5-4 1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5z"/></g><circle cx="100" cy="150" r="4" fill="#ffd23f"/>' }
+  ],
+  hat: [
+    { id: 'none', name: 'なし', price: 0, svg: '' },
+    { id: 'straw', name: 'むぎわら', price: 15, svg: '<ellipse cx="100" cy="56" rx="64" ry="13" fill="#f2cf73" stroke="#d9ae47" stroke-width="2"/><path d="M70 56 C68 28 132 28 130 56 Z" fill="#f2cf73" stroke="#d9ae47" stroke-width="2"/><path d="M70 47 L130 47 L130 55 L70 55Z" fill="#ff6f91"/>' },
+    { id: 'beret', name: 'ベレーぼう', price: 15, svg: '<ellipse cx="94" cy="50" rx="48" ry="16" transform="rotate(-8 94 50)" fill="#e2475a"/><rect x="92" y="30" width="6" height="8" rx="2" fill="#c43547"/>' },
+    { id: 'neko', name: 'ねこみみ', price: 20, svg: '<path d="M58 66 L62 28 L88 50 Z M142 66 L138 28 L112 50 Z" fill="' + HAIR + '"/><path d="M64 58 L66 38 L80 50 Z M136 58 L134 38 L120 50 Z" fill="#ffb3c6"/>' },
+    { id: 'usa', name: 'うさみみ', price: 20, svg: '<path d="M60 70 C62 44 138 44 140 70" stroke="#ff8fb1" stroke-width="6" fill="none"/><ellipse cx="80" cy="22" rx="10" ry="28" transform="rotate(-10 80 22)" fill="#fff" stroke="#f0d6df" stroke-width="2"/><ellipse cx="120" cy="22" rx="10" ry="28" transform="rotate(10 120 22)" fill="#fff" stroke="#f0d6df" stroke-width="2"/><ellipse cx="80" cy="24" rx="4.5" ry="19" transform="rotate(-10 80 24)" fill="#ffc2d4"/><ellipse cx="120" cy="24" rx="4.5" ry="19" transform="rotate(10 120 24)" fill="#ffc2d4"/>' },
+    { id: 'witch', name: 'まじょの ぼうし', price: 30, svg: '<ellipse cx="100" cy="54" rx="60" ry="12" fill="#6b4bb8"/><path d="M66 54 C80 42 86 12 124 0 C114 20 118 42 134 54 Z" fill="#7d5cd1"/><path d="M70 47 C90 52 112 52 131 47 L133 53 C112 58 90 58 68 53 Z" fill="#ffd23f"/><path d="M108 26l2.5-6 2.5 6 6 2.5-6 2.5-2.5 6-2.5-6-6-2.5z" fill="#ffd23f"/>' },
+    { id: 'crown', name: 'おうかん', price: 40, svg: '<path d="M70 52 L74 22 L88 38 L100 14 L112 38 L126 22 L130 52 Z" fill="#ffd23f" stroke="#e0a400" stroke-width="2" stroke-linejoin="round"/><circle cx="100" cy="40" r="4.5" fill="#ff5a5f"/><circle cx="84" cy="45" r="3.5" fill="#5bbbe8"/><circle cx="116" cy="45" r="3.5" fill="#5bbbe8"/>' }
+  ],
+  acc: [
+    { id: 'none', name: 'なし', price: 0, svg: '' },
+    { id: 'ribbon', name: 'リボン', price: 10, svg: '<path d="M136 58 L116 44 L118 74 Z M136 58 L156 44 L154 74 Z" fill="#ff5a8a" stroke="#e23f72" stroke-width="2" stroke-linejoin="round"/><circle cx="136" cy="58" r="6" fill="#e23f72"/>' },
+    { id: 'flower', name: 'おはな', price: 10, svg: '<g transform="translate(138 64)">' + [0, 72, 144, 216, 288].map(a => '<circle r="7" cx="' + (9 * Math.cos(a * Math.PI / 180)).toFixed(1) + '" cy="' + (9 * Math.sin(a * Math.PI / 180)).toFixed(1) + '" fill="#ffc2d6"/>').join('') + '<circle r="5" fill="#ffd84d"/></g>' },
+    { id: 'star', name: 'ほし', price: 10, svg: '<path transform="translate(138 62)" d="M0-13L3.8-4.2 13-4 5.8 2.2 8 12 0 6.6-8 12-5.8 2.2-13-4-3.8-4.2Z" fill="#ffd23f" stroke="#e0a400" stroke-width="1.5" stroke-linejoin="round"/>' },
+    { id: 'heart', name: 'ハート', price: 10, svg: '<path transform="translate(138 62)" d="M0 10 C-14 0 -12 -12 -5 -12 C-2 -12 0 -9 0 -7 C0 -9 2 -12 5 -12 C12 -12 14 0 0 10Z" fill="#ff5a8a"/>' },
+    { id: 'band', name: 'カチューシャ', price: 15, svg: '<path d="M58 80 C62 42 138 42 142 80" stroke="#ff5a5f" stroke-width="7" fill="none" stroke-linecap="round"/>' }
+  ],
+  shoes: [
+    { id: 'sneaker', name: 'いつもの くつ', price: 0, svg: '<ellipse cx="86" cy="240" rx="11" ry="6.5" fill="#ff7aa2"/><ellipse cx="114" cy="240" rx="11" ry="6.5" fill="#ff7aa2"/><path d="M76 243 L96 243 M104 243 L124 243" stroke="#fff" stroke-width="2"/>' },
+    { id: 'red', name: 'あかい くつ', price: 10, svg: '<ellipse cx="86" cy="240" rx="11" ry="6.5" fill="#e23b4a"/><ellipse cx="114" cy="240" rx="11" ry="6.5" fill="#e23b4a"/><path d="M80 234 L92 234 M108 234 L120 234" stroke="#e23b4a" stroke-width="3"/>' },
+    { id: 'rain', name: 'ながぐつ', price: 15, svg: '<rect x="77" y="218" width="19" height="26" rx="5" fill="#ffd23f"/><rect x="104" y="218" width="19" height="26" rx="5" fill="#ffd23f"/><ellipse cx="86" cy="243" rx="12" ry="5" fill="#ffd23f"/><ellipse cx="114" cy="243" rx="12" ry="5" fill="#ffd23f"/>' },
+    { id: 'boots', name: 'ブーツ', price: 15, svg: '<rect x="78" y="222" width="18" height="22" rx="5" fill="#9a6644"/><rect x="104" y="222" width="18" height="22" rx="5" fill="#9a6644"/><ellipse cx="86" cy="243" rx="12" ry="5" fill="#9a6644"/><ellipse cx="114" cy="243" rx="12" ry="5" fill="#9a6644"/><path d="M78 226 L96 226 M104 226 L122 226" stroke="#fff" stroke-width="3" opacity=".7"/>' },
+    { id: 'glass', name: 'ガラスの くつ', price: 30, svg: '<ellipse cx="86" cy="240" rx="11" ry="6.5" fill="#bfe9ff" stroke="#7cc8ff" stroke-width="1.5"/><ellipse cx="114" cy="240" rx="11" ry="6.5" fill="#bfe9ff" stroke="#7cc8ff" stroke-width="1.5"/><path d="M124 230l1.5-4 1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5z" fill="#fff"/>' }
+  ],
+  item: [
+    { id: 'none', name: 'なし', price: 0, svg: '' },
+    { id: 'balloon', name: 'ふうせん', price: 10, svg: '<path d="M137 196 C150 170 156 142 160 120" stroke="#8a8a9a" stroke-width="1.5" fill="none"/><ellipse cx="162" cy="96" rx="19" ry="23" fill="#ff5a5f"/><path d="M158 118 L166 118 L162 124Z" fill="#ff5a5f"/><ellipse cx="155" cy="88" rx="4" ry="7" fill="#fff" opacity=".5"/>' },
+    { id: 'bouquet', name: 'はなたば', price: 15, svg: '<circle cx="132" cy="186" r="7" fill="#ff8fb1"/><circle cx="144" cy="184" r="7" fill="#ffd84d"/><circle cx="138" cy="176" r="7" fill="#c9a7ff"/><circle cx="148" cy="174" r="6" fill="#ff8fb1"/><path d="M128 190 L150 188 L140 214 Z" fill="#9fe07e"/>' },
+    { id: 'bear', name: 'くまさん', price: 20, svg: '<g transform="translate(54 196)"><circle cx="-9" cy="-22" r="5" fill="#c08a5b"/><circle cx="9" cy="-22" r="5" fill="#c08a5b"/><circle cy="-14" r="11" fill="#c08a5b"/><ellipse cy="6" rx="12" ry="13" fill="#c08a5b"/><ellipse cy="-11" rx="5" ry="4" fill="#ecd3b6"/><circle cx="-4" cy="-17" r="1.6" fill="#3b2f3f"/><circle cx="4" cy="-17" r="1.6" fill="#3b2f3f"/><circle cy="-12" r="1.6" fill="#3b2f3f"/></g>' },
+    { id: 'wand', name: 'ステッキ', price: 25, svg: '<path d="M137 198 L156 154" stroke="#c58cff" stroke-width="4" stroke-linecap="round"/><path transform="translate(158 148)" d="M0-13L3.8-4.2 13-4 5.8 2.2 8 12 0 6.6-8 12-5.8 2.2-13-4-3.8-4.2Z" fill="#ffd23f" stroke="#e0a400" stroke-width="1.5" stroke-linejoin="round"/><path d="M176 132l1.5-4 1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5z M142 128l1-3 1 3 3 1-3 1-1 3-1-3-3-1z" fill="#ffd23f"/>' },
+    { id: 'piyo', name: 'ぴよ', price: 30, svg: '<use href="#piyo" x="140" y="198" width="52" height="52"/>' }
+  ]
+};
+const DRESS_CATS = [
+  ['clothes', 'ふく', '👗'], ['hair', 'かみがた', '💇‍♀️'], ['hat', 'ぼうし', '👒'], ['acc', 'かざり', '🎀'],
+  ['shoes', 'くつ', '👟'], ['item', 'もちもの', '🎈'], ['bg', 'はいけい', '🏞️']
+];
+const dressItem = (cat, id) => DRESS[cat].find(x => x.id === id) || DRESS[cat][0];
+/* きせかえの ようす(この端末に保存) */
+const DKEY = 'hiragana-renshu-dress';
+const DRESS_DEFAULT = () => ({ coins: 0, owned: [], wear: {} });
+let dress = DRESS_DEFAULT();
+try { dress = Object.assign(DRESS_DEFAULT(), JSON.parse(localStorage.getItem(DKEY) || '{}') || {}); } catch (e) {}
+function saveDress() { try { localStorage.setItem(DKEY, JSON.stringify(dress)); } catch (e) {} }
+const owns = (cat, id) => dressItem(cat, id).price === 0 || dress.owned.includes(cat + ':' + id);
+const wearing = cat => { const id = dress.wear[cat]; return id && owns(cat, id) ? dressItem(cat, id) : DRESS[cat][0]; };
+
+/* おんなのこの SVG。over で 1つだけ ためしに きせる({ cat, id }) */
+function girlSvg(over, viewBox) {
+  const pick = cat => over && over.cat === cat ? dressItem(cat, over.id) : wearing(cat);
+  const hair = pick('hair');
+  return '<svg viewBox="' + (viewBox || '0 0 200 260') + '" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
+    pick('bg').svg +
+    '<g fill="' + HAIR + '">' + hair.back + '</g>' +
+    '<path d="M88 196 L88 236 M112 196 L112 236" stroke="' + SKIN + '" stroke-width="13" stroke-linecap="round"/>' +
+    pick('shoes').svg +
+    '<path d="M76 150 L64 194 M124 150 L136 194" stroke="' + SKIN + '" stroke-width="12" stroke-linecap="round"/>' +
+    '<rect x="92" y="126" width="16" height="22" rx="5" fill="' + SKIN + '"/>' +
+    pick('clothes').svg +
+    '<circle cx="63" cy="198" r="7.5" fill="' + SKIN + '"/><circle cx="137" cy="198" r="7.5" fill="' + SKIN + '"/>' +
+    '<circle cx="100" cy="92" r="44" fill="' + SKIN + '"/>' +
+    '<ellipse cx="82" cy="102" rx="5.5" ry="7" fill="#3b2f3f"/><ellipse cx="118" cy="102" rx="5.5" ry="7" fill="#3b2f3f"/>' +
+    '<circle cx="84" cy="99" r="2" fill="#fff"/><circle cx="120" cy="99" r="2" fill="#fff"/>' +
+    '<ellipse cx="72" cy="114" rx="7.5" ry="4.5" fill="#ffadbe" opacity=".75"/><ellipse cx="128" cy="114" rx="7.5" ry="4.5" fill="#ffadbe" opacity=".75"/>' +
+    '<path d="M93 116 Q100 123 107 116" stroke="#c0566b" stroke-width="2.6" fill="none" stroke-linecap="round"/>' +
+    '<path fill="' + HAIR + '" d="M56 94 C54 58 76 44 100 44 C124 44 146 58 144 94 C138 82 128 74 116 76 C112 66 104 64 100 72 C94 64 86 66 82 76 C72 74 62 82 56 94 Z"/>' +
+    (hair.front || '') + pick('hat').svg + pick('acc').svg + pick('item').svg +
+    '</svg>';
+}
+/* カードの ちいさい え:ぼうし・かざりは あたま、くつは あしもとを おおきく */
+const THUMB_VIEW = { hat: '28 -6 144 144', acc: '28 -6 144 144', shoes: '50 186 100 70', hair: '18 4 164 164', clothes: '14 70 172 172' };
+
+/* ---------- コイン ---------- */
+function earn(n) {
+  dress.coins += n; saveDress();
+  const el = document.createElement('div');
+  el.className = 'coinpop';
+  el.innerHTML = '<svg viewBox="0 0 48 48"><use href="#ic-coin"/></svg>+' + n;
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), 1600);
+}
+
+/* ---------- きせかえ がめん ---------- */
+let dressCat = 'clothes', dressTry = null;
+function renderDress() {
+  $('dressCoins').textContent = dress.coins;
+  $('dressStage').innerHTML = girlSvg(dressTry);
+  $('dressTabs').innerHTML = DRESS_CATS.map(([c, name, emo]) =>
+    '<button role="tab" aria-selected="' + (c === dressCat) + '" data-cat="' + c + '"><span aria-hidden="true">' + emo + '</span>' + name + '</button>').join('');
+  $('dressTabs').querySelectorAll('[data-cat]').forEach(b => b.onclick = () => { dressCat = b.dataset.cat; dressTry = null; renderDress(); });
+  const cur = wearing(dressCat).id;
+  $('dressGrid').innerHTML = DRESS[dressCat].map(it => {
+    const have = owns(dressCat, it.id), on = it.id === cur, trying = dressTry && dressTry.id === it.id;
+    const badge = on ? '<span class="tag on">きてる</span>' : have ? '<span class="tag">もってる</span>'
+      : '<span class="tag price"><svg viewBox="0 0 48 48"><use href="#ic-coin"/></svg>' + it.price + '</span>';
+    return '<button class="ditem' + (on ? ' on' : '') + (trying ? ' trying' : '') + '" data-id="' + it.id + '" aria-label="' + it.name + '">' +
+      '<span class="thumb">' + girlSvg({ cat: dressCat, id: it.id }, THUMB_VIEW[dressCat]) + '</span>' +
+      '<span class="dname">' + it.name + '</span>' + badge + '</button>';
+  }).join('');
+  $('dressGrid').querySelectorAll('[data-id]').forEach(b => b.onclick = () => tapDressItem(b.dataset.id));
+  /* かう ボタン */
+  const bar = $('dressBuy');
+  if (dressTry) {
+    const it = dressItem(dressTry.cat, dressTry.id), lack = it.price - dress.coins;
+    bar.hidden = false;
+    $('buyBtn').disabled = lack > 0;
+    $('buyBtn').innerHTML = '<svg viewBox="0 0 48 48"><use href="#ic-coin"/></svg>' + it.price + 'まいで かう';
+    $('dressTalk').textContent = lack > 0 ? '「' + it.name + '」は コインが あと ' + lack + 'まい たりないよ。もじを かいて あつめよう!' : '「' + it.name + '」、にあうね! かう?';
+  } else {
+    bar.hidden = true;
+    $('dressTalk').textContent = dress.coins ? 'すきな ものを えらんでね' : 'もじを かくと コインが もらえるよ。コインで おようふくを かおう!';
+  }
+}
+function tapDressItem(id) {
+  if (owns(dressCat, id)) { dress.wear[dressCat] = id; dressTry = null; saveDress(); sfx('stroke'); }
+  else dressTry = dressTry && dressTry.id === id ? null : { cat: dressCat, id };
+  renderDress();
+}
+$('buyBtn').onclick = () => {
+  if (!dressTry) return;
+  const it = dressItem(dressTry.cat, dressTry.id);
+  if (dress.coins < it.price) return;
+  dress.coins -= it.price;
+  dress.owned.push(dressTry.cat + ':' + it.id);
+  dress.wear[dressTry.cat] = it.id;
+  dressTry = null; saveDress();
+  sfx('done'); confetti();
+  renderDress();
+  $('dressTalk').textContent = '「' + it.name + '」、かわいい!';
+  bounce($('dressPiyo'), 'hop');
+};
+$('buyCancel').onclick = () => { dressTry = null; renderDress(); };
+
 /* ---------- 画面の切り替え(#ka で文字、#row-ka で ぎょう、#card で がんばりカード) ---------- */
-const VIEWS = ['home', 'rows', 'row', 'words', 'card', 'practice'];
+const VIEWS = ['home', 'rows', 'row', 'words', 'card', 'dress', 'practice'];
 function show(id) { VIEWS.forEach(v => $(v).hidden = v !== id); const el = $(id); if (el.scrollTop) el.scrollTop = 0; }
 function route() {
   $('party').hidden = true;
@@ -1495,6 +1724,7 @@ function route() {
   else if (key === 'rows') { show('rows'); renderRows(); }
   else if (key === 'words') { show('words'); renderWords(); }
   else if (key === 'card') { show('card'); renderCard(); renderCardWords(); }
+  else if (key === 'dress') { dressTry = null; show('dress'); renderDress(); }
   else { show('home'); renderHome(); }
 }
 addEventListener('hashchange', route);
