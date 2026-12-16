@@ -236,6 +236,7 @@ h1, h2 { font-family: var(--f-head); font-weight: 800; margin: 0; text-wrap: bal
 .dots i.now { box-shadow: 0 0 0 4px color-mix(in srgb, var(--rc, var(--target)) 30%, transparent); }
 .stage { flex: 1; min-height: 0; container-type: size; display: grid; place-items: center; }
 .cell { width: min(100cqw, 100cqh); aspect-ratio: 1; max-width: 100%; position: relative; }
+/* ↑ が つかえない ブラウザでも はみださないように、JS(fitCell)が width/height を px で いれる */
 #board {
   width: 100%; height: 100%; display: block; touch-action: none; background: var(--card);
   border-radius: 26px; box-shadow: 0 0 0 5px var(--rc, var(--target)), 0 10px 0 5px var(--shadow);
@@ -318,7 +319,7 @@ h1, h2 { font-family: var(--f-head); font-weight: 800; margin: 0; text-wrap: bal
 .coins svg, .coinpop svg, .tag.price svg, #buyBtn svg { width: 24px; height: 24px; }
 .dress-head { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
 @media (min-width: 700px) { .dress-head { grid-template-columns: 300px minmax(0, 1fr); align-items: start; } }
-.dress-stage { border-radius: 28px; overflow: hidden; box-shadow: 0 0 0 5px var(--card), 0 10px 0 5px var(--shadow); margin: 5px; aspect-ratio: 200 / 260; max-height: 46dvh; justify-self: center; }
+.dress-stage { border-radius: 28px; overflow: hidden; box-shadow: 0 0 0 5px var(--card), 0 10px 0 5px var(--shadow); margin: 5px; aspect-ratio: 200 / 260; max-height: 46vh; max-height: 46dvh; justify-self: center; }
 .dress-stage svg { display: block; width: 100%; height: 100%; }
 .dress-side { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
 .dtabs { display: flex; flex-wrap: wrap; gap: 8px; padding: 2px 2px 4px; }
@@ -356,7 +357,7 @@ h1, h2 { font-family: var(--f-head); font-weight: 800; margin: 0; text-wrap: bal
 .wcard .wk.s { font-size: 20px; letter-spacing: .04em; }
 .wcard .wk.xs { font-size: 16px; letter-spacing: 0; }
 /* じぶんの ことば(保護者が追加) */
-.cw-card { max-height: calc(100dvh - 32px); overflow-y: auto; }
+.cw-card { max-height: calc(100vh - 32px); max-height: calc(100dvh - 32px); overflow-y: auto; }
 .cw-input {
   width: 100%; min-height: 56px; border-radius: 16px; border: 3px solid var(--line); background: var(--bg); color: var(--ink);
   font-family: var(--f-kana); font-weight: 600; font-size: 28px; letter-spacing: .12em; text-align: center; padding: 4px 10px;
@@ -1779,6 +1780,23 @@ $('buyBtn').onclick = () => {
   bounce($('dressPiyo'), 'hop');
 };
 $('buyCancel').onclick = () => { dressTry = null; renderDress(); };
+
+/* ---------- なぞる わくを がめんに おさめる ---------- */
+(function () {
+  const stage = document.querySelector('#practice .stage'), cell = $('cell');
+  function fitCell() {
+    const w = stage.clientWidth, h = stage.clientHeight;
+    if (!w || !h) return;
+    const s = Math.max(120, Math.floor(Math.min(w, h) - 12)) + 'px';
+    if (cell.style.width !== s) { cell.style.width = s; cell.style.height = s; }
+  }
+  if (window.ResizeObserver) new ResizeObserver(fitCell).observe(stage);
+  addEventListener('resize', fitCell);
+  addEventListener('orientationchange', () => setTimeout(fitCell, 300));
+  /* れんしゅう がめんが ひらいた とき・ことばの ならびが でた とき にも はかりなおす */
+  new MutationObserver(() => requestAnimationFrame(fitCell)).observe($('practice'), { attributes: true, subtree: true, attributeFilter: ['hidden', 'class'] });
+  window.fitCell = fitCell;
+})();
 
 /* ---------- 画面の切り替え(#ka で文字、#row-ka で ぎょう、#card で がんばりカード) ---------- */
 const VIEWS = ['home', 'rows', 'row', 'words', 'card', 'dress', 'practice'];
