@@ -283,6 +283,7 @@ h1, h2 { font-family: var(--f-head); font-weight: 800; margin: 0; text-wrap: bal
   animation: pop .45s cubic-bezier(.3,1.5,.5,1);
 }
 @keyframes pop { from { transform: scale(.6); opacity: 0; } }
+#albumDel.sure { background: var(--red); color: #fff; }
 .party-card .piyo { width: 110px; height: auto; }
 .party-card h2 { font-size: clamp(30px, 9vw, 42px); line-height: 1.1; color: var(--rc); }
 .party-card p { margin: 0; font-weight: 700; font-size: 18px; line-height: 1.5; }
@@ -321,6 +322,26 @@ h1, h2 { font-family: var(--f-head); font-weight: 800; margin: 0; text-wrap: bal
 @media (min-width: 700px) { .dress-head { grid-template-columns: 300px minmax(0, 1fr); align-items: start; } }
 .dress-stage { border-radius: 28px; overflow: hidden; box-shadow: 0 0 0 5px var(--card), 0 10px 0 5px var(--shadow); margin: 5px; aspect-ratio: 200 / 260; max-height: 46vh; max-height: 46dvh; justify-self: center; }
 .dress-stage svg { display: block; width: 100%; height: 100%; }
+.dress-left { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; align-content: start; }
+.dress-left .dress-stage { position: relative; }
+.dress-cam { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+.dress-cam .btn { padding: 0 16px; font-size: 17px; white-space: nowrap; gap: 6px; }
+.acount { display: inline-grid; place-items: center; min-width: 26px; height: 26px; padding: 0 6px; margin-left: 4px; border-radius: 13px; background: var(--ghost); font-size: 14px; }
+.acount.bump { animation: coinbump .5s ease-out; }
+.flash { position: fixed; inset: 0; z-index: 60; background: #fff; pointer-events: none; animation: camflash .5s ease-out forwards; }
+@keyframes camflash { 0% { opacity: .95; } 100% { opacity: 0; } }
+.album-card { width: min(720px, 100%); max-height: calc(100vh - 32px); max-height: calc(100dvh - 32px); overflow-y: auto; }
+.album-empty { color: var(--muted); text-align: center; }
+.album-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 14px; width: 100%; }
+.album-grid button, .album-big { background: #fff; padding: 7px 7px 22px; border-radius: 6px; box-shadow: 0 4px 10px var(--shadow); position: relative; }
+.album-grid button:nth-child(odd) { transform: rotate(-2deg); }
+.album-grid button:nth-child(even) { transform: rotate(2deg); }
+.album-grid button:active { transform: scale(.96); }
+.album-grid svg, .album-big svg { display: block; width: 100%; height: auto; border-radius: 3px; }
+.album-grid small { position: absolute; left: 0; right: 0; bottom: 3px; font-size: 11px; font-weight: 700; color: #8a7f9a; }
+.album-one { display: flex; flex-direction: column; align-items: center; gap: 12px; width: 100%; }
+.album-big { width: min(300px, 70vw); padding-bottom: 10px; }
+.album-date { color: var(--muted); }
 .dress-side { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
 .dtabs { display: flex; flex-wrap: wrap; gap: 8px; padding: 2px 2px 4px; }
 .dtabs button { flex: none; display: flex; align-items: center; gap: 4px; min-height: 44px; padding: 0 14px; border-radius: 999px; background: var(--card); font-weight: 700; font-size: 15px; box-shadow: 0 3px 0 var(--shadow); }
@@ -545,7 +566,13 @@ h1, h2 { font-family: var(--f-head); font-weight: 800; margin: 0; text-wrap: bal
         <span class="starcount coins"><svg viewBox="0 0 48 48"><use href="#ic-coin"/></svg><span id="dressCoins">0</span></span>
       </div>
       <div class="dress-head">
-        <div class="dress-stage" id="dressStage"></div>
+        <div class="dress-left">
+          <div class="dress-stage" id="dressStage"></div>
+          <div class="dress-cam">
+            <button class="btn sun" id="camBtn"><span aria-hidden="true">📷</span>しゃしんを とる</button>
+            <button class="btn" id="albumBtn"><span aria-hidden="true">🖼️</span>アルバム<span class="acount" id="albumCount">0</span></button>
+          </div>
+        </div>
         <div class="dress-side">
           <div class="row-intro">
             <svg class="piyo bob" id="dressPiyo" viewBox="0 0 120 120" aria-hidden="true"><use href="#piyo"/></svg>
@@ -688,6 +715,26 @@ h1, h2 { font-family: var(--f-head); font-weight: 800; margin: 0; text-wrap: bal
     <button class="btn" id="cwClose">とじる</button>
   </div>
 </div>
+<div class="party" id="albumDlg" hidden role="dialog" aria-modal="true" aria-labelledby="albumTitle">
+  <div class="party-card album-card">
+    <h2 id="albumTitle">アルバム</h2>
+    <div id="albumList">
+      <p class="album-empty" id="albumEmpty">まだ しゃしんが ないよ。きせかえで 「しゃしんを とる」を おしてね!</p>
+      <div class="album-grid" id="albumGrid"></div>
+    </div>
+    <div class="album-one" id="albumOne" hidden>
+      <div class="album-big" id="albumBig"></div>
+      <p class="album-date" id="albumDate"></p>
+      <div class="party-btns">
+        <button class="btn sun" id="albumWear">この ふくを きる</button>
+        <button class="btn" id="albumDel">けす</button>
+      </div>
+      <button class="btn" id="albumBack">アルバムに もどる</button>
+    </div>
+    <button class="btn" id="albumClose">とじる</button>
+  </div>
+</div>
+<div class="flash" id="camFlash" hidden></div>
 <div class="toast" id="toast" hidden role="status"></div>
 
 <script>
@@ -880,6 +927,7 @@ function tone(freq, start, dur, opt = {}) {
 }
 const SFX = {
   stroke() { tone(1318.5, 0, .12, { vol: .12 }); tone(1760, .07, .16, { vol: .12 }); },
+  shutter() { tone(2200, 0, .03, { type: 'square', vol: .06 }); tone(1500, .05, .05, { type: 'square', vol: .05 }); tone(880, .12, .18, { vol: .1 }); tone(1318.5, .2, .22, { vol: .1 }); },
   miss() { tone(392, 0, .22, { type: 'sine', slide: 294, vol: .14 }); },
   done() { [523.3, 659.3, 784, 1046.5].forEach((f, i) => tone(f, i * .09, .3, { vol: .15 })); tone(2093, .38, .35, { type: 'sine', vol: .07 }); },
   fanfare() {
@@ -1781,6 +1829,88 @@ $('buyBtn').onclick = () => {
 };
 $('buyCancel').onclick = () => { dressTry = null; renderDress(); };
 
+/* ---------- しゃしん と アルバム ---------- */
+/* おなじ SVG を いくつも だすので、はいけいの グラデーション id を 1まいずつ べつに する
+   (かくれた ところに ある id を さすと、グラデーションが きえて しろく なる) */
+let gradSeq = 0;
+const girlSvgBase = girlSvg;
+girlSvg = function (over, viewBox) {
+  const n = ++gradSeq;
+  return girlSvgBase(over, viewBox).replace(/(id="|url\(#)(bg[A-Za-z]+)/g, '$1$2_' + n);
+};
+const PKEY = 'hiragana-renshu-photos';
+let photos = [];
+try { photos = JSON.parse(localStorage.getItem(PKEY) || '[]') || []; } catch (e) { photos = []; }
+function savePhotos() { try { localStorage.setItem(PKEY, JSON.stringify(photos)); } catch (e) {} }
+/* しゃしんの ときの ふくで かく(いまは もっていなくても しゃしんでは みえる) */
+function photoSvg(w) {
+  const keep = { wear: dress.wear, owned: dress.owned };
+  dress.wear = w; dress.owned = Object.keys(w).map(k => k + ':' + w[k]);
+  try { return girlSvg(); } finally { dress.wear = keep.wear; dress.owned = keep.owned; }
+}
+function wearNow() {
+  const w = {};
+  DRESS_CATS.forEach(([c]) => { w[c] = wearing(c).id; });
+  return w;
+}
+const photoDate = ts => { const d = new Date(ts); return (d.getMonth() + 1) + 'がつ ' + d.getDate() + 'にち'; };
+function renderAlbumCount() {
+  $('albumCount').textContent = photos.length;
+}
+function takePhoto() {
+  dressTry = null;
+  photos.unshift({ w: wearNow(), t: Date.now() });
+  if (photos.length > 60) photos.length = 60;
+  savePhotos();
+  sfx('shutter');
+  const f = $('camFlash'); f.hidden = true; void f.offsetWidth; f.hidden = false;
+  setTimeout(() => { f.hidden = true; }, 520);
+  renderDress();
+  renderAlbumCount();
+  const c = $('albumCount'); c.classList.remove('bump'); void c.offsetWidth; c.classList.add('bump');
+  $('dressTalk').textContent = 'パシャッ! すてきな しゃしんが とれたよ。アルバムで みられるよ';
+}
+let albumIdx = -1;
+function openAlbum() { $('albumDlg').hidden = false; showAlbumList(); }
+function closeAlbum() { if ($('albumDlg').hidden) return; $('albumDlg').hidden = true; if (location.hash === '#dress') renderDress(); }
+function showAlbumList() {
+  albumIdx = -1;
+  $('albumList').hidden = false; $('albumOne').hidden = true;
+  $('albumEmpty').hidden = photos.length > 0;
+  $('albumGrid').innerHTML = photos.map((ph, i) => '<button data-i="' + i + '" aria-label="しゃしん ' + (i + 1) + '">' + photoSvg(ph.w) + '<small>' + photoDate(ph.t) + '</small></button>').join('');
+  $('albumGrid').querySelectorAll('[data-i]').forEach(b => b.onclick = () => showPhoto(+b.dataset.i));
+  $('albumDlg').querySelector('.album-card').scrollTop = 0;
+}
+function showPhoto(i) {
+  albumIdx = i;
+  const ph = photos[i];
+  $('albumList').hidden = true; $('albumOne').hidden = false;
+  $('albumBig').innerHTML = photoSvg(ph.w);
+  $('albumDate').textContent = photoDate(ph.t);
+  $('albumDel').classList.remove('sure'); $('albumDel').textContent = 'けす';
+  /* いま もっていない ものが あると ぜんぶは きられない */
+  const miss = Object.keys(ph.w).filter(c => DRESS[c] && !owns(c, ph.w[c])).length;
+  $('albumWear').textContent = miss ? 'きられる ものだけ きる' : 'この ふくを きる';
+}
+$('camBtn').onclick = takePhoto;
+$('albumBtn').onclick = openAlbum;
+$('albumClose').onclick = closeAlbum;
+$('albumBack').onclick = showAlbumList;
+$('albumDlg').addEventListener('click', e => { if (e.target.id === 'albumDlg') closeAlbum(); });
+$('albumWear').onclick = () => {
+  const w = photos[albumIdx].w;
+  Object.keys(w).forEach(c => { if (DRESS[c] && owns(c, w[c])) dress.wear[c] = w[c]; });
+  saveDress(); sfx('stroke'); dressTry = null;
+  closeAlbum();
+};
+/* けすは 2かい おして たしかめる */
+$('albumDel').onclick = () => {
+  const b = $('albumDel');
+  if (!b.classList.contains('sure')) { b.classList.add('sure'); b.textContent = 'ほんとうに けす?'; return; }
+  photos.splice(albumIdx, 1); savePhotos(); renderAlbumCount(); showAlbumList();
+};
+renderAlbumCount();
+
 /* ---------- なぞる わくを がめんに おさめる ---------- */
 (function () {
   const stage = document.querySelector('#practice .stage'), cell = $('cell');
@@ -1803,7 +1933,7 @@ const VIEWS = ['home', 'rows', 'row', 'words', 'card', 'dress', 'practice'];
 function show(id) { VIEWS.forEach(v => $(v).hidden = v !== id); const el = $(id); if (el.scrollTop) el.scrollTop = 0; }
 function route() {
   $('party').hidden = true;
-  closeReset(); closeCustom();
+  closeReset(); closeCustom(); closeAlbum();
   const key = location.hash.slice(1);
   const ch = FROM_ROMA[key];
   const row = key.startsWith('row-') && ROWS.find(r => r.k === key.slice(4));
