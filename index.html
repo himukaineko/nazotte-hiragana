@@ -1804,6 +1804,19 @@ function saveDress() { try { localStorage.setItem(DKEY, JSON.stringify(dress)); 
 const owns = (cat, id) => dressItem(cat, id).price === 0 || dress.owned.includes(cat + ':' + id);
 const wearing = cat => { const id = dress.wear[cat]; return id && owns(cat, id) ? dressItem(cat, id) : DRESS[cat][0]; };
 
+/* ぼうしを かぶった ときの うしろがみ。すっぽり つつむ ぼうしは なかに しまい、ふつうの ぼうしは よこの けだけ だす */
+const HAT_FULL = ['ninja', 'dino', 'hero', 'space'], HAT_TOP = ['straw', 'beret', 'witch', 'santa', 'cap'];
+const TSUN_SIDE = '<path d="M56 106 L46 100 L52 90 L40 80 L51 72 L58 62 C64 48 82 42 100 42 C118 42 136 48 142 62 L149 74 L160 86 L148 92 L153 104 L143 107 Z" stroke="#5a3b2e" stroke-width="3" stroke-linejoin="round"/>';
+/* おだんご・ポニーテールは つつむ ぼうしの なかに しまう */
+const tucked = (hair, hat) => HAT_FULL.includes(hat) && (hair.id === 'buns' || hair.id === 'pony');
+function hairBack(hair, hat) {
+  const short = dressItem('hair', 'short').back;
+  if (tucked(hair, hat)) return short;
+  if (hair.id !== 'tsun') return hair.back;
+  if (hat === 'space') return short + '<g transform="translate(100 90) scale(.82) translate(-100 -90)">' + hair.back + '</g>';
+  return HAT_FULL.includes(hat) ? short : HAT_TOP.includes(hat) ? TSUN_SIDE : hair.back;
+}
+
 /* おんなのこの SVG。over で 1つだけ ためしに きせる({ cat, id }) */
 function girlSvg(over, viewBox) {
   const pick = cat => over && over.cat === cat ? dressItem(cat, over.id)
@@ -1812,7 +1825,7 @@ function girlSvg(over, viewBox) {
   const hair = pick('hair');
   return '<svg viewBox="' + (viewBox || '0 0 200 260') + '" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
     pick('bg').svg +
-    '<g fill="' + HAIR + '">' + hair.back + '</g>' +
+    '<g fill="' + HAIR + '">' + hairBack(hair, pick('hat').id) + '</g>' +
     (one.back || '') +
     '<path d="M88 196 L88 236 M112 196 L112 236" stroke="' + SKIN + '" stroke-width="13" stroke-linecap="round"/>' +
     pick('shoes').svg +
@@ -1826,7 +1839,7 @@ function girlSvg(over, viewBox) {
     '<ellipse cx="72" cy="114" rx="7.5" ry="4.5" fill="#ffadbe" opacity=".75"/><ellipse cx="128" cy="114" rx="7.5" ry="4.5" fill="#ffadbe" opacity=".75"/>' +
     '<path d="M93 116 Q100 123 107 116" stroke="#c0566b" stroke-width="2.6" fill="none" stroke-linecap="round"/>' +
     '<g fill="' + HAIR + '">' + pick('bangs').svg + '</g>' +
-    (hair.front || '') + pick('hat').svg + pick('acc').svg + pick('item').svg +
+    (tucked(hair, pick('hat').id) ? '' : hair.front || '') + pick('hat').svg + pick('acc').svg + pick('item').svg +
     '</svg>';
 }
 /* カードの ちいさい え:ぼうし・かざりは あたま、くつは あしもとを おおきく */
