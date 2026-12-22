@@ -1779,6 +1779,8 @@ mixIn('hair', ['short', 'tsun', 'ushiro']); mixIn('bangs', ['kakiage', 'tsunmae'
 mixIn('tops', ['dino', 'raglan', 'checks', 'jacket']); mixIn('bottoms', ['half', 'jeans', 'cargo', 'line']);
 mixIn('clothes', ['soccer', 'dino', 'ninja', 'hero', 'space']); mixIn('hat', ['cap', 'dino', 'ninja', 'hero', 'space']);
 mixIn('shoes', ['blue', 'hero']); mixIn('item', ['ball', 'pdino', 'shuriken', 'sword']); mixIn('bg', ['soccer', 'dino', 'space']);
+/* どの こうもくも コインの すくない じゅん(おなじ ねだんは うえの ならびの まま。0ばんめは さいしょの ふく) */
+Object.keys(DRESS).forEach(cat => { const [first, ...rest] = DRESS[cat]; DRESS[cat] = [first, ...rest.sort((a, b) => a.price - b.price)]; });
 const DKEY = 'hiragana-renshu-dress';
 const DRESS_DEFAULT = () => ({ coins: 0, owned: [], wear: {} });
 let dress = DRESS_DEFAULT();
