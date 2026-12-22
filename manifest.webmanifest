@@ -1,6 +1,6 @@
 {
-  "name": "なぞってひらがな",
-  "short_name": "なぞってひらがな",
+  "name": "なぞって あいうえお",
+  "short_name": "なぞって あいうえお",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
